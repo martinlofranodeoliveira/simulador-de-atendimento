@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "project": "simulador-de-atendimento",
+  "language": "javascript-esm-node22-browser",
+  "license": "MIT",
+  "purpose": "Aplicação local de simulação determinística de filas FCFS para planejar balcões de atendimento com dados fictícios e comparar capacidades. Não opera filas reais nem prevê resultados de pessoas reais.",
+  "export": "simulate(document)",
+  "input": {
+    "exactKeys": [
+      "schemaVersion",
+      "servers",
+      "arrivals"
+    ],
+    "schemaVersion": 1,
+    "servers": "integer 1..16, booleans invalid",
+    "arrivals": "array 0..200; each exact {id,arrival,duration}; unique id ASCII [A-Za-z0-9][A-Za-z0-9_-]{0,47}; arrival integer 0..100000; duration integer 1..10000; booleans and nonfinite invalid"
+  },
+  "validation": "Reject all invalid documents with TypeError or RangeError before computing. No input mutation. No partial result. Plain JSON-compatible objects only; prototype/accessor handling follows JSON input, source no I/O.",
+  "schedule": "Sort ascending arrival then original input index (stable). Server indices 1..servers. For each job: if at least one server free at its arrival, select lowest index among free servers; else select earliest available server, lowest index at equal availability. start=max(arrival,available), end=start+duration, wait=start-arrival. Nonpreemptive, unlimited waiting room, no abandonment, no priority, no randomness. Output jobs in the scheduling order.",
+  "output": {
+    "exactKeys": [
+      "schemaVersion",
+      "status",
+      "servers",
+      "jobs",
+      "summary"
+    ],
+    "schemaVersion": 1,
+    "status": "complete",
+    "servers": "input servers",
+    "jobs": "each exact {id,arrival,duration,server,start,end,wait}",
+    "summary": {
+      "exactKeys": [
+        "arrivals",
+        "totalWait",
+        "maxWait",
+        "waited",
+        "serviceMinutes",
+        "elapsedMinutes",
+        "idleMinutes",
+        "utilizationBasisPoints",
+        "meanWaitHundredths"
+      ],
+      "arrivals": "job count",
+      "totalWait": "sum wait",
+      "maxWait": "max wait or0",
+      "waited": "count wait>0",
+      "serviceMinutes": "sum duration",
+      "elapsedMinutes": "max end or0; observation starts at minute0",
+      "idleMinutes": "servers*elapsedMinutes-serviceMinutes",
+      "utilizationBasisPoints": "round half up (serviceMinutes*10000)/(servers*elapsedMinutes),0 if denominator0",
+      "meanWaitHundredths": "round half up (totalWait*100)/arrivals,0 if empty"
+    }
+  },
+  "bounds": "All arithmetic exact safe JS integers under limits; round half up nonnegative ratio = floor((2*numerator+denominator)/(2*denominator)). No bigint/float fractional outputs.",
+  "ui": "Portuguese professional static browser app. Initially fictitious example, editable servers and arrivals table, add/remove jobs, compare current vs alternate servers, SVG timeline, accessible result table, wait/occupation explanation, import/export JSON, reset explicit, print report, keyboard use, mobile. All text rendered with textContent. No network, analytics, credentials, CDN, npm runtime or automatic persistence. File imports bounded<=256KiB validated transactionally, export Blob. No implication of real public agency delivery. No claim legal/operational certification.",
+  "modelEditablePaths": [
+    "src/engine.js"
+  ],
+  "acceptance": "Protected public tests plus independent frozen tests in distinct RO offline sandboxes; placeholder gap and semantic mutants before generation. UI tests under trusted isolated Chromium harness. Source no host execution. Independent review then actual Codex decision same commit and public CIgreen.",
+  "publication": "GitHub public absent exactrepo, MIT/LOFRANO credits, source and examples. No private history. GitHubPages demo if reviewed hosted workflow; otherwise ready dist ZIP and Sites handoff. No changes to existing website without minimal reviewed diff."
+}

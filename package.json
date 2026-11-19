@@ -1,0 +1,14 @@
+{
+  "name": "simulador-de-atendimento",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulação determinística de filas FCFS, com comparação de capacidades e relatório local.",
+  "license": "MIT",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.mjs",
+    "check": "python3 -S scripts/checks-offline.py"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "servers": 2,
+  "arrivals": [
+    {"id": "P01", "arrival": 0, "duration": 8},
+    {"id": "P02", "arrival": 0, "duration": 5},
+    {"id": "P03", "arrival": 2, "duration": 7},
+    {"id": "P04", "arrival": 4, "duration": 4},
+    {"id": "P05", "arrival": 6, "duration": 10},
+    {"id": "P06", "arrival": 8, "duration": 6},
+    {"id": "P07", "arrival": 8, "duration": 5},
+    {"id": "P08", "arrival": 12, "duration": 8}
+  ]
+}

@@ -1,0 +1,41 @@
+Simulador de atendimento — implementação do motor puro
+
+Implemente exclusivamente src/engine.js, exportando function simulate(document).
+O contrato normativo completo está em CONTRACT.json. README.md descreve o produto.
+Os testes públicos são protegidos e não devem ser alterados, removidos ou reduzidos.
+
+Requisitos essenciais:
+- Verifique a forma fechada, versão, intervalos de inteiros, quantidade de linhas,
+  identificadores ASCII e unicidade antes de produzir qualquer resultado.
+- Trate booleanos como inválidos em campos numéricos. Recuse valores não finitos
+  e fracionários. Entrada vazia é válida e produz todas as medidas iguais a zero.
+- Ordene por chegada e posição original. Não reordene nem modifique os objetos
+  fornecidos pelo chamador; produza objetos e arrays novos em cada chamada.
+- Atendentes são numerados de 1 a servers. Entre os livres no instante de chegada,
+  use o de menor índice, mesmo se outro ficou ocioso mais cedo. Sem atendente livre,
+  use a menor disponibilidade futura; o menor índice desempata.
+- Não há preempção, prioridade, abandono, sorteio, pausas ou limite de fila.
+- O horizonte começa no minuto zero. Ociosidade inicial entra no denominador da
+  ocupação. Use os nomes exatos de chaves e arredondamento de CONTRACT.json.
+- A média e a ocupação são inteiros em centésimos, com arredondamento half-up:
+  floor((2 * numerador + denominador) / (2 * denominador)), ou zero se vazio.
+- Falhas de entrada devem lançar TypeError ou RangeError, nunca resultados parciais.
+
+Não importe módulos, leia arquivos, acesse DOM, rede, ambiente, processos, relógio,
+aleatoriedade, credenciais, console ou armazenamento. Não use eval, Function,
+compilação dinâmica, execução assíncrona ou outros efeitos. Use somente a sintaxe
+e as operações permitidas pelo guard público congelado para este template.
+Em particular, declare helpers apenas no nível do módulo, com funções nomeadas;
+funções aninhadas, callbacks inline, arrow functions e destructuring são recusados.
+A única exportação é exatamente export function simulate(document). No nível do
+módulo, outras constantes devem ser literais primitivos. Para sort, forneça uma
+função comparadora nomeada no módulo. Prefira laços explícitos às operações com
+callbacks. Índices calculados precisam ser numericamente comprováveis pelo guard;
+quando necessário, use coerção numérica explícita como items[+index]. Chaves de
+texto calculadas dinamicamente e acesso a protótipos não são permitidos.
+O guard não é autorização para executar código no host: a aceitação continua
+ocorrendo em namespaces offline e somente leitura, com testes independentes.
+
+Não altere interface, CSS, contrato, exemplos, testes, helpers, build, licença ou CI.
+Não crie comandos, caminhos, repositórios, permissões ou critérios de aprovação.
+Uma resposta do modelo é uma proposta privada até os testes e a decisão Codex.
