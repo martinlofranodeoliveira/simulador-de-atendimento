@@ -2,6 +2,8 @@
 
 Um aplicativo em português para explorar filas de atendimento: edite chegadas e durações, compare a quantidade de atendentes e confira cada espera em uma linha do tempo.
 
+[Comparar cenários de fila na Lofrano Tecnologia](https://lofranotecnologia.com.br/aplicacoes/simulador-de-atendimento.html)
+
 É uma demonstração técnica reutilizável da **LOFRANO TECNOLOGIA**, com dados fictícios e funcionamento local. Não opera uma fila real, não mede pessoas e não promete resultados de capacidade em produção.
 
 ## Experimentar localmente
