@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Simule uma fila de atendimento, compare quantidades de atendentes e explore esperas em uma linha do tempo. Aplicativo local, aberto e em português.">
-  <meta name="theme-color" content="#26348a">
+  <meta name="theme-color" content="#171c2a">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <title>Simulador de atendimento · LOFRANO TECNOLOGIA</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
@@ -12,12 +12,6 @@
   <script type="module" src="./src/app.js"></script>
 </head>
 <body>
-<!-- THESIS: Uma bancada que liga cada chegada à sua espera; o tempo ocupado é o conteúdo, sem um painel de métricas genéricas.
-OWN-WORLD: Branco frio, tinta azul, índigo e âmbar. Tabelas de trabalho, divisões precisas e linha do tempo de guichês.
-STORY: Edite chegadas, simule e compare capacidades; inspecione cada atendimento antes de exportar um relatório.
-FIRST VIEWPORT: Cabeçalho curto, cenário à esquerda e resultado amplo à direita; ação Simular no topo do editor.
-FORM: Bancada de planejamento de guichês, direção 7, seed 84085e2e. Código direto e nenhuma imagem gerada.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md -->
   <a class="skip-link" href="#scenario-heading">Ir para o cenário</a>
   <header class="site-header">
     <a class="brand" href="https://lofranotecnologia.com.br/" aria-label="LOFRANO TECNOLOGIA, site institucional">
@@ -29,8 +23,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
   <main>
     <section class="introduction" aria-labelledby="page-heading">
-      <div><h1 id="page-heading">O tempo da fila,<br>em perspectiva.</h1><p>Simule chegadas, compare atendentes e veja onde a espera acontece. Cada pessoa tem um lugar na linha do tempo.</p></div>
-      <div class="intro-note"><span class="label-tag">Demonstração local</span><p>Dados fictícios. Sem cadastro ou envio de dados. O cenário fica apenas nesta aba.</p></div>
+      <div><h1 id="page-heading">Simulador de atendimento</h1><p>Monte uma fila e compare o tempo de espera com diferentes números de atendentes.</p></div>
+      <nav class="workspace-jumps" aria-label="Ir para a área de trabalho"><a href="#scenario-heading">Editar cenário</a><a href="#result-heading">Ver resultados</a></nav>
     </section>
 
     <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
@@ -52,25 +46,25 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       </section>
 
       <section class="result-panel" aria-labelledby="result-heading">
-        <div class="section-heading result-top"><div><h2 id="result-heading" tabindex="-1">A fila, por dentro</h2><p id="result-caption">Edite um cenário e selecione Simular.</p></div><span id="result-state" class="state-tag">Sem resultado</span></div>
+        <div class="section-heading result-top"><div><h2 id="result-heading" tabindex="-1">Resultados da fila</h2><p id="result-caption">Edite um cenário e selecione Simular.</p></div><span id="result-state" class="state-tag">Sem resultado</span></div>
         <div class="result-placeholder" id="result-placeholder"><svg viewBox="0 0 440 146" aria-hidden="true"><path class="placeholder-rule" d="M26 36h388M26 73h388M26 110h388"/><rect x="44" y="21" width="88" height="28"/><rect x="143" y="58" width="110" height="28"/><rect x="265" y="95" width="126" height="28"/><path class="placeholder-wait" d="M26 73h112M113 110h147"/></svg><h3>Comece por um cenário.</h3><p>Uma linha para cada atendente, um intervalo para cada atendimento. A tabela preserva todos os detalhes.</p></div>
         <div id="results" hidden>
           <dl class="summary-strip"><div><dt>Espera média</dt><dd id="average-wait">—</dd></div><div><dt>Maior espera</dt><dd id="max-wait">—</dd></div><div><dt>Pessoas que esperaram</dt><dd id="waited">—</dd></div><div><dt>Ocupação</dt><dd id="utilization">—</dd></div></dl>
-          <div class="timeline-heading"><h3>Linha do tempo</h3><p><span class="legend-service"></span>Atendimento <span class="legend-wait"></span>Espera</p></div>
+          <div class="timeline-frame"><div class="timeline-heading"><h3>Linha do tempo</h3><p><span class="legend-service"></span>Atendimento <span class="legend-wait"></span>Espera</p></div>
           <div class="timeline-scroll" tabindex="0" role="region" aria-label="Linha do tempo com rolagem horizontal"><div id="timeline"></div></div>
-          <p class="timeline-explanation">O minuto zero é o início da observação. Intervalos vazios contam como tempo ocioso; ocupação não é uma avaliação de desempenho.</p>
+          </div><p class="timeline-explanation">O minuto zero é o início da observação. Intervalos vazios contam como tempo ocioso; ocupação não é uma avaliação de desempenho.</p>
 
-          <section class="comparison" aria-labelledby="comparison-heading"><div><h3 id="comparison-heading">E se a capacidade mudar?</h3><p>Mesmas chegadas e durações, outra quantidade de atendentes.</p></div><div class="comparison-controls"><label for="compare-servers">Comparar com</label><input id="compare-servers" type="number" min="1" max="16" step="1" value="3" required inputmode="numeric"><span>atendentes</span><button class="button secondary" id="compare-button" type="button">Comparar</button></div><div id="comparison-result" class="comparison-result" aria-live="polite" hidden></div></section>
+          <section class="comparison" aria-labelledby="comparison-heading"><div><h3 id="comparison-heading">Comparar capacidades</h3><p>Mesmas chegadas e durações, outra quantidade de atendentes.</p></div><div class="comparison-controls"><label for="compare-servers">Comparar com</label><input id="compare-servers" type="number" min="1" max="16" step="1" value="3" required inputmode="numeric"><span>atendentes</span><button class="button secondary" id="compare-button" type="button">Comparar</button></div><div id="comparison-result" class="comparison-result" aria-live="polite" hidden></div></section>
 
-          <details id="detail-panel" class="detail-panel" open><summary>Ver cada atendimento</summary><div class="details-scroll" tabindex="0" role="region" aria-label="Tabela completa com rolagem horizontal"><table class="results-table"><caption id="details-caption">Ordem de atendimento do cenário simulado</caption><thead><tr><th scope="col">ID</th><th scope="col">Chegada</th><th scope="col">Atendente</th><th scope="col">Início</th><th scope="col">Fim</th><th scope="col">Espera</th></tr></thead><tbody id="results-body"></tbody></table></div></details>
+          <details id="detail-panel" class="detail-panel" open><summary>Detalhes por atendimento</summary><div class="details-scroll" tabindex="0" role="region" aria-label="Tabela completa com rolagem horizontal"><table class="results-table"><caption id="details-caption">Ordem de atendimento do cenário simulado</caption><thead><tr><th scope="col">ID</th><th scope="col">Chegada</th><th scope="col">Atendente</th><th scope="col">Início</th><th scope="col">Fim</th><th scope="col">Espera</th></tr></thead><tbody id="results-body"></tbody></table></div></details>
           <div class="report-actions"><button class="button secondary" id="print-button" type="button">Imprimir relatório</button><button class="button quiet" id="export-report" type="button">Baixar relatório JSON</button><p>Relatório do cenário simulado, com dados fictícios.</p></div>
         </div>
       </section>
     </div>
 
-    <section class="method" id="como-funciona" aria-labelledby="method-heading"><div><h2 id="method-heading">Um modelo simples.<br>Regras à vista.</h2><p>A simulação ajuda a explorar hipóteses. A qualidade da análise depende das chegadas e durações informadas.</p></div><dl><div><dt>Quem chega antes, começa antes.</dt><dd>Uma fila única, sem prioridades ou interrupções. Chegadas simultâneas seguem a ordem das linhas.</dd></div><div><dt>Um atendente por pessoa.</dt><dd>Entre atendentes livres, entra primeiro o de menor número. Se todos estão ocupados, vale o primeiro a ficar disponível.</dd></div><div><dt>Capacidade não é previsão.</dt><dd>Não há abandono, pausas ou sorteio de tempos. O resultado é um cenário determinístico, sem operação ou previsão de uma fila real.</dd></div></dl></section>
+    <section class="method" id="como-funciona" aria-labelledby="method-heading"><div><h2 id="method-heading">Como a fila é calculada</h2><p>A simulação ajuda a explorar hipóteses. A qualidade da análise depende das chegadas e durações informadas.</p></div><dl><div><dt>Quem chega antes, começa antes.</dt><dd>Uma fila única, sem prioridades ou interrupções. Chegadas simultâneas seguem a ordem das linhas.</dd></div><div><dt>Um atendente por pessoa.</dt><dd>Entre atendentes livres, entra primeiro o de menor número. Se todos estão ocupados, vale o primeiro a ficar disponível.</dd></div><div><dt>Capacidade não é previsão.</dt><dd>Não há abandono, pausas ou sorteio de tempos. O resultado é um cenário determinístico, sem operação ou previsão de uma fila real.</dd></div></dl></section>
   </main>
-  <footer><p>Simulador de atendimento · LOFRANO TECNOLOGIA</p><p>Software livre · MIT · Cenários fictícios</p></footer>
+  <footer><p>Simulador de atendimento · LOFRANO TECNOLOGIA</p><p>Dados fictícios · Cenário local nesta aba · Licença MIT</p></footer>
   <noscript><p class="noscript">Ative JavaScript para editar e simular os cenários. O aplicativo funciona inteiramente no navegador.</p></noscript>
 </body>
 </html>
